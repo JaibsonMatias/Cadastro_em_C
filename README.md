@@ -1,4 +1,5 @@
 # Sistema de Cadastro em C
+[![Quality](https://github.com/JaibsonMatias/Cadastro_em_C/actions/workflows/quality.yml/badge.svg)](https://github.com/JaibsonMatias/Cadastro_em_C/actions/workflows/quality.yml)
 
 Exercício de lógica de programação em C com cadastro, listagem e pesquisa de pessoas por CPF ou e-mail.
 
