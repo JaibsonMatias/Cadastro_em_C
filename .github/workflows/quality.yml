@@ -67,7 +67,7 @@ jobs:
           gcovr --root . --filter 'Cadastro\.c' --xml-pretty --output coverage.xml
           rm -f cadastro-coverage Cadastro.gcda Cadastro.gcno
       - name: Publicar cobertura no Codecov
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v7
         with:
           files: ./coverage.xml
           flags: c
