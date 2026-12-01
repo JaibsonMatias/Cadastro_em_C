@@ -55,5 +55,5 @@ jobs:
       - uses: actions/checkout@v4
       - name: Compilar com warnings
         run: gcc -Wall -Wextra -Wpedantic -std=c11 Cadastro.c -o cadastro
-      - name: Remover binário temporário
-        run: rm -f cadastro
+      - name: Executar smoke test do cadastro e pesquisa
+        run: ./tests/test_cadastro.sh
