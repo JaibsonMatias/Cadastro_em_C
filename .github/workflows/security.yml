@@ -1,0 +1,38 @@
+name: Static Analysis and Security
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+permissions:
+  contents: read
+  security-events: write
+  actions: read
+
+jobs:
+  static:
+    name: Static Analysis
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Instalar Cppcheck
+        run: sudo apt-get update && sudo apt-get install -y cppcheck
+      - name: Executar Cppcheck
+        run: cppcheck --enable=warning,style,performance,portability --error-exitcode=1 --suppress=missingIncludeSystem Cadastro.c
+
+  codeql:
+    name: CodeQL
+    runs-on: ubuntu-latest
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Inicializar CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: c-cpp
+      - name: Compilar para análise
+        uses: github/codeql-action/autobuild@v3
+      - name: Analisar com CodeQL
+        uses: github/codeql-action/analyze@v3

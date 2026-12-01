@@ -15,6 +15,7 @@ int op;
 void cadastro();
 void pesquisa();
 void lista();
+void limparEntrada();
 
 int main (void){
 
@@ -31,16 +32,17 @@ void cadastro(){
 
     do{
         printf("\nDigite um Nome: ");
-        scanf("%199[^\n]s", nome[linha]);
-        fflush(stdin);
+        scanf(" %49[^\n]", nome[linha]);
+        limparEntrada();
         printf("\nDigite o Email: ");
-        scanf("%s", email[linha]);
-        fflush(stdin);
+        scanf("%49s", email[linha]);
+        limparEntrada();
         printf("\nDigite seu CPF: ");
         scanf("%d", &cpf[linha]);
-        fflush(stdin);
+        limparEntrada();
         printf("\nDigite 1 para continuar ou outro valor para sair: ");
         scanf("%d", &op);
+        limparEntrada();
         linha++;
 
     }while (op==1);    
@@ -53,13 +55,13 @@ void pesquisa(){
     {
         printf("\nDigite 1 para pesquisar o CPF ou 2 para pesquisar por Email: ");
         scanf("%d", &op);
-        fflush(stdin);
+        limparEntrada();
         switch (op)
         {
         case 1:
             printf("\nDigite o CPF: ");
             scanf("%d", &cpfPesquisa);
-            fflush(stdin);
+            limparEntrada();
             for ( i = 0; i < SIZE; i++)
             {
                 if (cpf[i]==cpfPesquisa){
@@ -70,8 +72,8 @@ void pesquisa(){
             break;
          case 2:
                   printf("\nDigite o Email: ");
-                  scanf("%s", emailPesquisa);
-                  fflush(stdin);
+                  scanf("%49s", emailPesquisa);
+                  limparEntrada();
                   for ( i = 0; i < SIZE; i++)
                   {
                     if (strcmp(email[i], emailPesquisa)==0)
@@ -90,7 +92,7 @@ void pesquisa(){
         }
         printf("\nDigite 1 para continuar pesquisando: ");
         scanf("%d", &op);
-        fflush(stdin);
+        limparEntrada();
     } while (op==1);
     
 }
@@ -105,4 +107,10 @@ void lista(){
          }
     }
     
+}
+
+void limparEntrada(){
+    int caractere;
+    while ((caractere = getchar()) != '\n' && caractere != EOF) {
+    }
 }
