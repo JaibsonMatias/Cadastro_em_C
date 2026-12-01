@@ -46,3 +46,7 @@ cadastro.exe
 - validar entradas e evitar estouro dos vetores;
 - tratar CPF como texto para preservar zeros à esquerda;
 - separar o código em módulos e adicionar uma opção de menu.
+
+## Contribuição
+
+Consulte [`CONTRIBUTING.md`](CONTRIBUTING.md) para o padrão de commits e orientações de contribuição.
