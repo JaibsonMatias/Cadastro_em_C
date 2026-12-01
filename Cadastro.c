@@ -1,4 +1,5 @@
 #include<stdio.h>
+#include<string.h>
 //constante do tamanho da matriz
 #define SIZE 200
 
