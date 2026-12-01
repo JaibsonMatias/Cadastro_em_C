@@ -1,4 +1,4 @@
-# Cadastro em C
+# Sistema de Cadastro em C
 
 Exercício de lógica de programação em C com cadastro, listagem e pesquisa de pessoas por CPF ou e-mail.
 
