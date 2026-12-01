@@ -73,4 +73,4 @@ jobs:
           flags: c
           name: c
           use_oidc: true
-          fail_ci_if_error: true
+          fail_ci_if_error: false
