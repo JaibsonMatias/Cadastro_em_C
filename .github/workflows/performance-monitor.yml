@@ -35,14 +35,15 @@ jobs:
             echo "Binary size budget exceeded: ${binary_bytes} bytes"
             exit 1
           fi
-          python - <<'PY'
+          ELAPSED="$elapsed" BINARY_BYTES="$binary_bytes" python - <<'PY'
           import json
+          import os
           from pathlib import Path
           report = {
               "compiler": "GCC",
               "optimization": "-O2",
-              "compile_seconds": int(${elapsed}),
-              "binary_bytes": int(${binary_bytes}),
+              "compile_seconds": int(os.environ["ELAPSED"]),
+              "binary_bytes": int(os.environ["BINARY_BYTES"]),
               "budgets": {"compile_seconds_max": 60, "binary_bytes_max": 5242880},
           }
           Path("performance-report.json").write_text(json.dumps(report, indent=2) + "\n")
