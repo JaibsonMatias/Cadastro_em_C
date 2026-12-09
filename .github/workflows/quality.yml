@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Validar mensagens de commit
@@ -53,7 +53,7 @@ jobs:
     name: Compilar C
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Compilar com warnings
         run: gcc -Wall -Wextra -Wpedantic -std=c11 Cadastro.c -o cadastro
       - name: Executar smoke test do cadastro e pesquisa
@@ -81,7 +81,7 @@ jobs:
           gcovr --root . --filter 'Cadastro\.c' --xml-pretty --output coverage.xml
           rm -f cadastro-coverage Cadastro.gcda Cadastro.gcno
       - name: Publicar cobertura no Codecov
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v7
         with:
           files: ./coverage.xml
           flags: c
