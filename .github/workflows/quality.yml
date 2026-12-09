@@ -58,6 +58,13 @@ jobs:
         run: gcc -Wall -Wextra -Wpedantic -std=c11 Cadastro.c -o cadastro
       - name: Executar smoke test do cadastro e pesquisa
         run: ./tests/test_cadastro.sh
+      - name: Compilar com sanitizers
+        run: gcc -Wall -Wextra -Wpedantic -std=c11 -fsanitize=address,undefined -fno-omit-frame-pointer -g Cadastro.c -o cadastro-sanitized
+      - name: Executar smoke test com sanitizers
+        run: SANITIZED_BINARY=./cadastro-sanitized ./tests/test_cadastro.sh
+      - name: Remover binários de validação
+        if: always()
+        run: rm -f cadastro cadastro-sanitized
       - name: Instalar gcovr
         run: python -m pip install gcovr
       - name: Gerar relatório de cobertura
