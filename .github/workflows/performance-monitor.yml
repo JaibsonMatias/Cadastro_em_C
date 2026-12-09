@@ -1,0 +1,58 @@
+name: Performance Monitor
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+  schedule:
+    - cron: "31 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  c-performance:
+    name: GCC compile time and binary size
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Measure optimized compilation
+        shell: bash
+        run: |
+          set -euo pipefail
+          start=$(date +%s)
+          gcc -O2 -Wall -Wextra -Wpedantic -std=c11 Cadastro.c -o cadastro-performance
+          elapsed=$(( $(date +%s) - start ))
+          binary_bytes=$(stat -c%s cadastro-performance)
+          if (( elapsed > 60 )); then
+            echo "Compilation exceeded 60 seconds: ${elapsed}s"
+            exit 1
+          fi
+          if (( binary_bytes > 5 * 1024 * 1024 )); then
+            echo "Binary size budget exceeded: ${binary_bytes} bytes"
+            exit 1
+          fi
+          ELAPSED="$elapsed" BINARY_BYTES="$binary_bytes" python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          report = {
+              "compiler": "GCC",
+              "optimization": "-O2",
+              "compile_seconds": int(os.environ["ELAPSED"]),
+              "binary_bytes": int(os.environ["BINARY_BYTES"]),
+              "budgets": {"compile_seconds_max": 60, "binary_bytes_max": 5242880},
+          }
+          Path("performance-report.json").write_text(json.dumps(report, indent=2) + "\n")
+          print(json.dumps(report, indent=2))
+          PY
+      - name: Upload performance report
+        uses: actions/upload-artifact@v4
+        with:
+          name: c-performance-${{ github.run_id }}-${{ github.run_attempt }}
+          path: performance-report.json
+          if-no-files-found: error
+          retention-days: 30
